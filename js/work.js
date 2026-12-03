@@ -10,8 +10,10 @@
   function esc(s) { return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]; }); }
 
   function load() {
+    var ctl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctl) ctl.abort(); }, 6000);
     return fetch(SB + '/rest/v1/work_items?select=file,cat,title,place,text,in_gallery,in_projects&visible=eq.true&order=created_at.desc',
-      { headers: { apikey: KEY } })
+      { headers: { apikey: KEY }, signal: ctl ? ctl.signal : undefined })
       .then(function (r) { if (!r.ok) throw new Error(r.status); return r.json(); })
       .then(function (rows) {
         if (!rows.length) return FALLBACK;
@@ -20,7 +22,8 @@
           return r;
         });
       })
-      .catch(function () { return FALLBACK; });
+      .catch(function () { return FALLBACK; })
+      .then(function (items) { clearTimeout(timer); return items; });
   }
 
   function start(items) {
@@ -65,6 +68,13 @@
     });
     draw();
   }
+
+    // Supabase cavab verənə qədər "skeleton" göstər
+  function skeleton(n, tpl) { var s = ''; for (var i = 0; i < n; i++) s += tpl; return s; }
+  var pl0 = document.getElementById('projects-list');
+  if (pl0) pl0.innerHTML = skeleton(3, '<article class="card work-card" aria-hidden="true"><div class="ph sk"></div><div class="sk sk-line"></div><div class="sk sk-line s"></div></article>');
+  var gg0 = document.getElementById('gallery-grid');
+  if (gg0) gg0.innerHTML = skeleton(6, '<div class="g-sk sk" aria-hidden="true"></div>');
 
   load().then(start);
 })();
