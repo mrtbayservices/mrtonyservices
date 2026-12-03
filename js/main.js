@@ -148,13 +148,6 @@
     msg.className = 'msg ' + (ok ? 'ok' : 'err');
   }
 
-  function mailtoFallback(data) {
-    var body = 'Name: ' + data.name + '\nPhone: ' + data.phone + '\nEmail: ' + (data.email || '-') +
-      '\nService: ' + data.service + '\n\n' + data.message;
-    window.location.href = 'mailto:' + EMAIL + '?subject=' +
-      encodeURIComponent('Estimate request: ' + data.service + ' — ' + data.name) +
-      '&body=' + encodeURIComponent(body);
-  }
 
     // ---- Phone: hint + validation (the form is novalidate, so we check in JS) ----
   var phoneInput = form.querySelector('input[name="phone"]');
@@ -184,7 +177,8 @@
       phone: (fd.get('phone') || '').trim(),
       email: (fd.get('email') || '').trim(),
       service: fd.get('service') || '',
-      message: (fd.get('message') || '').trim()
+      message: (fd.get('message') || '').trim(),
+      location: (fd.get('location') || '').trim().slice(0, 150)
     };
     if (!data.name || !data.phone || !data.service || !data.message) {
       show('Please fill in your name, phone, service and project details.', false);
@@ -231,6 +225,7 @@
         source: [attr.utm_source, attr.utm_medium, attr.utm_campaign].filter(Boolean).join(' / ') || 'direct/organic',
         gclid: attr.gclid || '',
         landing_page: attr.landing_page || location.pathname,
+        location: data.location,
         message: data.message
       })
     }).then(function (res) {
