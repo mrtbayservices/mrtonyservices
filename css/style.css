@@ -187,3 +187,5 @@ footer a{color:#ffd37a;text-decoration:none}
 .confirm-btns{display:flex;gap:10px}
 .confirm-btns .btn{flex:1}
 .confirm-no{background:#eee!important;color:#222!important;border-color:#ddd!important}
+.fab{transition:opacity .2s,transform .2s}
+.fab.fab-hide{opacity:0;transform:scale(.8);pointer-events:none}

@@ -67,6 +67,18 @@
       if (tgt) setTimeout(function () { tgt.scrollIntoView(); }, 50);
     }
 
+        // Hero düymələri və ya forma görünəndə üzən düymələri gizlət (üst-üstə düşməsin)
+    var fabs = document.querySelectorAll('.fab');
+    var watch = document.querySelectorAll('.hero .cta, #estimate');
+    if (fabs.length && watch.length && 'IntersectionObserver' in window) {
+      var seen = new Set();
+      var io = new IntersectionObserver(function (entries) {
+        entries.forEach(function (e) { if (e.isIntersecting) seen.add(e.target); else seen.delete(e.target); });
+        fabs.forEach(function (f) { f.classList.toggle('fab-hide', seen.size > 0); });
+      });
+      watch.forEach(function (el) { io.observe(el); });
+    }
+
   // Footer year
   var y = document.getElementById('year');
   if (y) y.textContent = new Date().getFullYear();
