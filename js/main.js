@@ -116,7 +116,7 @@
       if (select.options[i].text === v) { select.selectedIndex = i; break; }
     }
   }
-  var PAGE_SERVICE = { '/gutter': 'Gutter Cleaning & Repairs', '/chimney': 'Chimney Cleaning & Repairs' };
+  var PAGE_SERVICE = { '/gutter': 'Gutter Cleaning & Repairs', '/chimney': 'Chimney Cleaning & Repairs' , '/plumbing': 'Plumbing Services'};
   var ps = PAGE_SERVICE[location.pathname.replace(/\/+$/, '')];
   if (ps && select && !select.value) pickService(ps);
 
